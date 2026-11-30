@@ -1114,3 +1114,19 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 | My wait loop never ended | It grepped the dev log for a plain phrase, but the log has colour codes inside it | Wait on the port, not on a phrase in a coloured log |
 | A check of the script failed on a team note and on a file read by wildcard | The check looked at words and file names, not at what they meant | Read the failing lines before judging the skill; fix the check when the line is a note "not visible whether encrypted", and say what the record cannot prove |
 | A command that would end every  process under the project was refused | It was wider than the two programs I had started | Stop a test by the two process ids I started and looked at, never by a pattern |
+
+## 49. Mockup bars and outlines, the Worker table, the note rules, toasts and new skills (2026-11-30, released as 0.52.0)
+
+| Seen | Cause | Keep |
+|---|---|---|
+| A scroll bar showed in a mockup's modal and not on the real site | Kona put `*{scrollbar-width:thin}` in every page; a rule on `*` reaches every inner scroller and switches off the page's own `::-webkit-scrollbar{display:none}` | Anything Kona injects into a page has no weight (`:where`) and touches only the root, so the page's own choice wins |
+| Pick mode showed no green outline on a modal | The modal is a native `<dialog>` in the browser's top layer, above every z-index | The outline layer is a manual popover and is raised again when a dialog opens |
+| Workers never updated notes saved by an earlier session | The rule said "if a note is yours", read as "from this session" | Say who may update what in plain terms (any note with `source: agent`), and enforce what a prompt alone does not keep: save_note now refuses an unlinked new note and a repeat of a note that could be updated |
+| A heredoc with `python -` hung for two minutes, again | Lesson 22 | Write a node file with the Write tool or a heredoc to a file, then run it |
+| Text with `\r` and `\n` written through a JS template became real line breaks in Rust | Escapes are read twice | Check the written Rust lines (`cat -A`) before compiling |
+| Not tested: the white box under the carousel images (the page is too heavy for the browser tool to capture) | | Test it in the real mockup window |
+| The note rules were first only in a prompt | A prompt is followed some of the time (the same lesson as the ticket written by Kona, not left to the session) | A rule that must hold is enforced in the tool: the handoff gate and the note rules both refuse in `update_ticket` and `save_note`, with a message that says what to do |
+| A shell heredoc with `\\n` inside a Rust string came out as real line breaks | The tool reads the escapes once before node does | Write a script file with the Write tool, then run it, when the text holds backslashes |
+| The toast host was drawn only inside a project, so an error on the welcome page, in Add project or in Settings would have shown nothing | I put the host where the old notice was, in the project view | A thing that must be seen everywhere is checked on every branch of the root (`tests/toast-check.mjs` runs on the welcome page) |
+| Four "failures" in my own sweep were the test looking at the wrong page (Brain opens on the Map, Settings on the page it was left on), and one check ended in `|| true` and could never fail | A test written from memory of a screen | Read what the screen shows first; a check that cannot fail is removed, not kept |
+| Errors that are the content of a page (a list that cannot be read, a chart, a status) stay inline; a failed action is a toast | A toast that goes away would leave an empty page | The rule is in `lib/toast.ts`: use `useErrorToast(error)` for an action, and leave a page's own state alone |

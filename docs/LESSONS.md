@@ -61,6 +61,8 @@ Every line was paid for with a correction or a wasted hour. Before showing the o
 29. A card, box or node you can click in a drawing has the four states of the Journey page: at rest, pointed at (its lines light up, teal for the ones coming in and brown for the ones going out), held by a click (the rest nearly vanishes, Esc lets go) and open (a second click). Copy `FlowView.tsx` or `GraphView.tsx`, not a hover colour alone.
 30. Before suggesting a feature, search the code and the Decisions table for it and say what already exists (a "long conversation" notice was suggested and had been there since 0.44.0). Before a test that spends plan, read the plan bars, say the number, read them again after, and report the difference. "It should show" is not a result: show it from the window itself.
 
+31. A question about a screen is answered first, in plain words, with an example of what changes for the person; code words last. When a request could mean a small or a large part, say what is left out in the first reply. ("plain terms" came twice in the session of 0.55.0.)
+
 ---
 
 ## How this file grows
@@ -1183,3 +1185,18 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 **Real run:** one short Haiku conversation (`tests/circle-proof.mjs`, needs `MOCK_TEST_RUN=1`): a QA worker told it could not finish without a browser tool set up by DevOps raised T-0002, linked it back to T-0001 and linked T-0001 to it, with no hint of a circle in the question. 3 of 3 checks passed and the throwaway project, its folder and its transcripts were removed. One conversation only: not a measure of how often a worker does it.
 
 **Seen by the owner:** nothing yet from this session. **Not seen by the owner:** the new dialog, the full line and the circle in the real window.
+
+## 53. Workers per project, and closing with conversations open (2026-12-03, released as 0.55.0)
+
+| Seen | Cause | Keep |
+|---|---|---|
+| The owner asked for "plain terms" twice after two answers | I wrote about "overrides", "the Rust side" and file names | The first answer says what changes for the person, with a small example. Code words come last or not at all |
+| "What did not change: tone, job and voice... why?": the owner had not been asked | I read "the settings" as the table and left out the rest, and said so only at the end | When a request can mean a small or a large part, say what is left out in the first reply, or ask, before building |
+| Reload and close both lose running conversations, and no one had noticed | The `claude` programs live in the core, the conversations of the screen in the page; a reload keeps the first and forgets the second, a close ends both | Before saying a screen "keeps" something, ask where it lives: the page, the core or a file. Listed in the changelog as gaps |
+| My test said "project B opens" and passed while project A was still open | The Settings sheet turns the way home off, and the click did nothing; the check only looked for any open project | A step that moves the screen is checked by what it moved to (the name in the header), not by the click returning true |
+| Settings is `aria-label="Open Settings"`, not a button called Settings | The side buttons have no text | Read the real labels from the window first (a short peek script) before writing the clicks |
+| The close prompt could not be tested: the command that clicks a Windows pop-up was refused by the permission check, and so were two earlier ones about processes | Driving windows and processes outside the page needs the owner's word | Say it was not seen, leave the check for the owner, and do not look for another way round |
+
+**Real run:** `tests/worker-project-proof.mjs` in the dev window on the real config: 17 of 17 passed, two throwaway projects, nothing left behind (the throwaway conversation of the close test was stopped and its project removed).
+
+**Seen by the owner:** nothing yet from this session. **Not seen by anyone:** the close prompt, Ctrl+R off in an installed build, the Save for [project] and Put back buttons.

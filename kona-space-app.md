@@ -2,7 +2,7 @@
 
 Everything decided, planned and learned about Kona. Written on 2026-10-24 from one Claude Code session (model Sonnet 5.5, VS Code extension) plus the earlier [session-notes.md](session-notes.md), which stays as the full original record.
 
-**Status (2026-12-03): built and released. The program is at version 0.55.0** (tag `v0.55.0`). This note was written as a plan on 2026-10-24 and has been kept up to date since: the decisions table (section 3), the progress table and "Where things stand now" (Start here) and section 14 are current; much of Parts B and C still reads as the plan it was, and where it differs from the code, the code, `CHANGELOG.md` and the decisions table win.
+**Status (2026-12-03): built and released. The program is at version 0.55.1** (tag `v0.55.1`). This note was written as a plan on 2026-10-24 and has been kept up to date since: the decisions table (section 3), the progress table and "Where things stand now" (Start here) and section 14 are current; much of Parts B and C still reads as the plan it was, and where it differs from the code, the code, `CHANGELOG.md` and the decisions table win.
 
 Tags used in this note:
 
@@ -172,6 +172,7 @@ This note holds no keys, tokens, passwords, IP addresses or e-mail addresses, on
 | 2026-12-03 | **Kona 0.54.0:** rounded elbow lines on the Journey map and the Flow page, `KONA_DATA_DIR`, a new README with pictures (decisions 117 to 119; tickets T-0050 to T-0052 written down) | lesson 51 |
 | 2026-12-03 | **Kona 0.54.1:** long dialogs keep their buttons on screen, Flow lines that go back are drawn in full, workers may raise a ticket that comes back to their own (decision 120) | lesson 52 |
 | 2026-12-03 | **Kona 0.55.0:** the Worker page of Settings is per project (model, effort, permissions, where they work, tone, job, voice), closing asks first while a conversation is open, no reload keys or right-click Refresh in the installed program (decision 121) | lesson 53 |
+| 2026-12-03 | **Kona 0.55.1:** starter notes open again from the Brain (a check added in 0.52.0 treated every starter note as removed), with a test | lesson 54 |
 | 2026-11-24 | **Kona 0.51.0:** the personal data law skills for Indonesia, `uu-pdp-audit` and `write-terms-and-privacy` (decision 109, ticket T-0049) | lesson 48 |
 | 2026-11-24 | **Kona 0.50.0:** search the notes (Notes page and Map), teal and brown lines on a focused Journey step (decision 108) | lesson 47 |
 | 2026-11-24 | **Kona 0.49.0:** how each tool server started for each person, in the workers' tools (decision 107) | lesson 46 |
@@ -1579,6 +1580,7 @@ Brought up to date on 2026-11-18 (version 0.43.0; T-0001 to T-0027 Done, T-0028 
 - [x] 0.54.0 released (2026-12-03): rounded elbow lines on Journey and Flow (117), `KONA_DATA_DIR` (118), the README (119). Still open: T-0050 (circular tickets, two questions for the owner), T-0051 (Meetings, a direction), T-0052 (full line routing); the lines at other zoom levels and in a narrow window.
 - [x] 0.54.1 released (2026-12-03): long dialogs scroll in the middle, Flow lines that go back are drawn in full, workers told they may raise a ticket that comes back to their own (120). Not checked: the Stop box with a real left-behind program; the two arrows of a circle sit on top of each other.
 - [x] 0.55.0 released (2026-12-03): workers per project (121), a question before closing with a conversation open, reload keys off in the installed program. Not checked: the close prompt itself, Ctrl+R off in an installed build; gaps: a crash of the page still orphans running conversations, removing a project does not stop them.
+- [x] 0.55.1 released (2026-12-03): the fix for starter notes that looked removed when opened. Not checked: the installed program; Ask, Report and in-note links through the same check were not clicked.
 - [x] 0.53.0 released (2026-12-01): the start gate (115), Flow states and zoom, `list_chains`, diagrams (116). Still open: the owner looks at the diagrams in his own notes and at Start anyway by hand; a real worker meeting the gate on a real ticket.
 - [x] 0.51.0 released (2026-11-24): the skills `uu-pdp-audit` and `write-terms-and-privacy` (decision 109). Still open: a lawyer and a native Indonesian editor read the texts.
 - [x] 0.50.0 released (2026-11-24): search the notes on the Notes page and the Map, teal and brown lines on a focused Journey step (decision 108). Still open: the owner looks at it in the real window and says if the two colours read well.

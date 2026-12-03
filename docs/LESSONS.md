@@ -1200,3 +1200,13 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 **Real run:** `tests/worker-project-proof.mjs` in the dev window on the real config: 17 of 17 passed, two throwaway projects, nothing left behind (the throwaway conversation of the close test was stopped and its project removed).
 
 **Seen by the owner:** nothing yet from this session. **Not seen by anyone:** the close prompt, Ctrl+R off in an installed build, the Save for [project] and Put back buttons.
+
+## 54. Starter notes that looked "removed" (2026-12-03, released as 0.55.1)
+
+| Seen | Cause | Keep |
+|---|---|---|
+| Opening any starter note from the Map showed "That note was removed." and dropped the owner back to the Notes list. The owner thought the new project "had no starter note" | The check added in 0.52.0 ("the open note was deleted from outside: go back to the list") looked only at the notes read from disk. Starter notes ship inside the program and are never on disk, so each one looked deleted the moment it was opened. It hit every project, from 0.52.0 to 0.55.0. Workers were not hit: they read through the core's own list | A check that asks "does this thing still exist?" must look in every place the thing can live, not only the one the new code thought about. Ask "what else is shown here that does not come from this source?" when adding such a check |
+| No test caught it for three versions | The check lived inside a React effect, and the starter notes are only mixed in a few lines below it | A rule like this is a small pure function with a test (`gone.ts`, `gone.test.ts`), written with the real starter files, so a new source of notes cannot be forgotten silently |
+| I first answered "where is the starter note?" with how it was designed, and only after the screenshots found the bug | The question was about a note that did not open; I took it as about a file on disk | When the owner says "it shows but does not work", look for the broken step in the screen first, then explain the design |
+
+**Real run:** the dev window, a throwaway project with no notes of its own: a starter note stayed open from the Notes list and from the Map, and the project was removed again. Full tests: 439 of 439.

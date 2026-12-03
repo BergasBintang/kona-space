@@ -24,7 +24,7 @@ Every line was paid for with a correction or a wasted hour. Before showing the o
 7. The same words never appear twice on one screen. Look at the opened state too, not only the closed one.
 8. A box shows the text that already exists, ready to change. It saves by itself and says "Saved". No empty box with an example inside when real text exists.
 9. Only Kona's own pickers (`Select`, `SmartSearch`), never a system `<select>`. Icons are centred, and where the owner asked for an icon, there are no words.
-10. Try it with a real amount: forty skills, long names, an empty project, a narrow window. One item proves nothing about a list.
+10. Try it with a real amount: forty skills, long names, an empty project, a narrow window, a 2,000-character command in a dialog. One item proves nothing about a list. A box that can grow has a height limit, and its title and buttons stay outside the part that scrolls.
 11. A file or thing nothing points at is a dead end. Whatever can be placed or added shows where it lands, or says when it is used, before you commit to it.
 
 **The office**
@@ -1168,3 +1168,18 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 | A real Meeting run (three steps, no tools, $0.2064) worked, and every person answered twice: the answer, then a long "Result for the owner", and four notes were left in the Brain | The run's own instruction asks for a report from each step; the session note writer runs after each session | Written in T-0051 with the directions. Not changed: the owner wants to talk about what Meetings should be first |
 
 **Seen by the owner:** the rounded lines on Norbit's Journey map and on the Flow page in the real dev window (screenshots), the README pictures, and the plan bars after the tests. **Not seen by the owner:** a Meeting run of their own, Stop and Try again in a run, the Journey lines at other zoom levels and in a narrow window, and the release installer (see the release note in `CHANGELOG.md`).
+
+## 52. A dialog taller than the window, a line cut off, and tickets that come back (2026-12-03)
+
+| Seen | Cause | Keep |
+|---|---|---|
+| The "Stop it" dialog on Leftovers was taller than the window: the title and both buttons were off the screen, and only Esc closed it | The shared `Confirm` had no height limit. The command text of a program a session left running was about 2,000 characters, and nobody had tried a long one | `Confirm` stops at the window height; the title and the buttons stay, the middle scrolls. Tested in the real window by adding a long command to the real "Suggest links" box: the box fitted (24 to 849 px in 872) and both buttons were on screen. Every dialog gets this, not only the one that was seen |
+| The line from T-57 back to T-62 (a line that goes back, round the bottom of the boxes) was cut off | The Flow drew the page just 8 px below the last row, and the line runs 22 px below the lowest box | The page is 30 px taller whenever a line goes back (`FlowView.tsx`). Seen in the real window on a made-up circle |
+| T-57's worker raised T-62 and linked it to T-61, which never led back to T-57 | Nothing told a worker that a ticket may hand back to its own ticket. The owner had drawn the circle by hand | One sentence in the `create_ticket` tool text and in the team text every worker is given: raise the ticket with `hands_off_to` set to your own ticket number and add it to your own ticket's `hands_off_to`. No automation: the owner said it need not be automatic |
+| I wrote "Remove ticket" off as a confirm box and added long text to the wrong dialog | The ticket dialog has its own inline "Yes, remove this ticket"; it does not use `Confirm`. The first test measured the ticket dialog, not the fix | Before measuring a dialog, check that it is the component that was changed (the real one was "Suggest links", shown with three loose tickets) |
+| The empty `KONA_DATA_DIR` window could not open any project | A project opens only when its account is signed in, and a new data folder has none | To test a screen that needs a project, use the real accounts (the owner's yes) and remove the throwaway project at the end, or sign the throwaway account in by hand |
+| My attempts to list and stop the dev window's processes were refused by the permission check, twice | Stopping processes needs the owner's word (and the earlier lesson says so) | Ask the owner to close the window; do not look for another way round |
+
+**Real run:** one short Haiku conversation (`tests/circle-proof.mjs`, needs `MOCK_TEST_RUN=1`): a QA worker told it could not finish without a browser tool set up by DevOps raised T-0002, linked it back to T-0001 and linked T-0001 to it, with no hint of a circle in the question. 3 of 3 checks passed and the throwaway project, its folder and its transcripts were removed. One conversation only: not a measure of how often a worker does it.
+
+**Seen by the owner:** nothing yet from this session. **Not seen by the owner:** the new dialog, the full line and the circle in the real window.

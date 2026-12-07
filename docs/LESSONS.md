@@ -72,7 +72,7 @@ The owner asked for this on 2026-11-02, so that every session ends up teaching t
 1. **At the start of a session:** read the benchmark above.
 2. **As it happens:** when the owner corrects something, or a test or a real run shows a surprise, add a row to the section of the current session straight away. Summaries of a long session lose these details.
 3. **Before a commit or a release, at the end of a session, or when the owner says "write the lessons":**
-   - Run `node tests/owner-said.mjs` in `app/`. It prints everything the owner typed in the newest session on this PC. If the newest session is only today's short one, run it again with the path of the earlier session files (the biggest ones in `~/.claude/projects/d--kona-space/`), or the long session of the day before is never read.
+   - Run `node tests/owner-said.mjs` in `app/`. It prints everything the owner typed in the newest session on this PC. If the newest session is only today's short one, run it again with the path of the earlier session files (the biggest ones in `~/.claude/projects/d--Personal-Program-Kona/`), or the long session of the day before is never read.
    - Go down it. For each correction, each repeated request and each "why": is the lesson in the file? Add what is missing as a row: what was seen, the cause, the rule to keep.
    - Add your own mistakes too (a wrong guess, a wasted hour), not only the owner's corrections.
    - If a rule was broken twice, or would have saved real time, make it a line of the benchmark. Keep the benchmark short: replace a weaker line rather than letting it grow past about 25.

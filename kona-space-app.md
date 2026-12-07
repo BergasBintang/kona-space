@@ -209,7 +209,7 @@ This note holds no keys, tokens, passwords, IP addresses or e-mail addresses, on
 **Not in Kona, on purpose:** a landing page, a backend, a web or mobile app, and anything from Miralis (section 16). `D:\kona-refs` holds reading material only, never installed or built.
 
 ### For future Claude sessions (read this first)
-- Treat `D:\Personal Program\kona-space` as **not a Miralis repo**. Skip the Miralis canon sync, the `miralis-*` skills and the Miralis effort rule, even though the global instructions mention them. See section 16.
+- Treat `D:\Personal Program\Kona` as **not a Miralis repo**. Skip the Miralis canon sync, the `miralis-*` skills and the Miralis effort rule, even though the global instructions mention them. See section 16.
 - The owner is learning programming concepts. Explain in plain words with short analogies, and define a term the first time it appears.
 - Ask before downloading, installing, deleting or killing anything. Ask before running any command on a server.
 - The PC is small (7.3 GB RAM, 4 cores). Do not propose heavy runtimes or many parallel agents without saying what they cost.
@@ -671,7 +671,7 @@ Example role file (field names are examples):
 
 ### F7. Project brain
 - **What:** a per-project memory, so every session's outcome is kept and the next session starts informed. "No session left behind."
-- **Where the data comes from:** Claude Code saves every session as a transcript file (JSONL) under `~/.claude/projects/<project folder name>/`, whether the session ran in the terminal, in VS Code or in Kona. On this PC the folder for this project is `C:\Users\asus\.claude\projects\d--kona-space\` (the project path with separators replaced by dashes) (seen). Kona only reads these. The format is not documented.
+- **Where the data comes from:** Claude Code saves every session as a transcript file (JSONL) under `~/.claude/projects/<project folder name>/`, whether the session ran in the terminal, in VS Code or in Kona. On this PC the folder for this project is `C:\Users\asus\.claude\projects\d--Personal-Program-Kona\` (the project path with separators replaced by dashes) (seen). Kona only reads these. The format is not documented.
 - **Seen working in CloudCLI (2026-10-25, section 11.9):** it lists every project and its sessions straight from these transcript folders, and it showed this very chat while it was still running ("Running in the Claude CLI", token count, model name, tool calls as small cards), with no hooks. One trap it also showed: the same project appeared **twice** when the drive letter differed in case (`c:\` and `C:\`, for example 28 and 3 sessions for one project), so Kona must compare paths without case.
 - **Direction (owner, 2026-10-27):** the brain is a **graph of linked notes**, like graphify and like the Miralis canon's note graph (`tools/graph.mjs`, `tools/graph-index.mjs`, read on 2026-10-27, not run): wiki links between notes, an index cut into sections, clusters, a health report, and a map to look at. Not a flat pile of summaries. See decision 40.
 - **Pipeline:** capture, summarize, link, index, cluster, inject, search.
@@ -690,7 +690,7 @@ Example role file (field names are examples):
   - Summaries drift. A wrong summary becomes a "fact". Let the owner edit and delete, and keep dates.
   - Secrets leak into transcripts. Scan for key patterns and redact before indexing or summarizing.
   - Summaries use plan limits. Skip them when the PC is busy.
-- **Claude Code's own memory:** it keeps a memory folder per project, for example `...\projects\d--kona-space\memory\` with a `MEMORY.md` index (seen). Decide whether Kona's brain reads it, writes to it, or ignores it (to decide).
+- **Claude Code's own memory:** it keeps a memory folder per project, for example `...\projects\d--Personal-Program-Kona\memory\` with a `MEMORY.md` index (seen). Decide whether Kona's brain reads it, writes to it, or ignores it (to decide).
 - **First version (step 6):** summaries as linked notes, the section index, keyword search and the health report. The map and the clusters come right after, because they only show something once there are tens of notes.
 - **Owner's answers, 2026-10-27 (decision 41):**
   1. **A starter brain ships with Kona.** From the first launch Kona already knows how to use agents and how to use Kona itself. Starter notes are part of the app (read-only, versioned, marked `source: starter`), live in their own layer beside the project's notes, and link into them with the same `[[wiki links]]`. Planned topics (proposal, to be written from Claude Code's documentation, not from memory): what an agent is and what it can touch; sessions, context and why a long one gets worse; roles and permission modes (strict reviewer, auto builder); tickets and worktrees (one branch per agent); skills, MCP servers and hooks; cost and plan bars; leftovers and how to stop them; safe habits (secrets never in chat, ask before delete, read the diff); how to write a good ticket and a good prompt; what each Kona screen is for.
@@ -1642,7 +1642,7 @@ Brought up to date on 2026-11-18 (version 0.43.0; T-0001 to T-0027 Done, T-0028 
 | Setting sources | User settings |
 | Auto mode server | Enabled |
 | Cloud sessions | Not set up (`/web-setup` connects GitHub) |
-| Working folder | `D:\Personal Program\kona-space`, opened as the workspace "kona-space (Workspace)" through the `.code-workspace` file |
+| Working folder | `D:\Personal Program\Kona`, opened as the workspace "kona-space (Workspace)" through the `.code-workspace` file |
 | Editor tabs open | `session-notes.md`, "Kona Space welcome" (this Claude session) and "Claude Code" |
 
 ### 15.3 Usage at the time of the screenshot
@@ -1661,15 +1661,15 @@ Brought up to date on 2026-11-18 (version 0.43.0; T-0001 to T-0027 Done, T-0028 
 
 | What | Where |
 |---|---|
-| This project | `D:\Personal Program\kona-space` (not a git repo) |
-| Claude Code's per-project folder (transcripts) | `C:\Users\asus\.claude\projects\d--kona-space\` |
-| Claude's memory notes for this project | `C:\Users\asus\.claude\projects\d--kona-space\memory\` with `MEMORY.md` and `kona-app-purpose.md` (purpose, wanted features, PC limits, research summary) |
+| This project | `D:\Personal Program\Kona` (not a git repo) |
+| Claude Code's per-project folder (transcripts) | `C:\Users\asus\.claude\projects\d--Personal-Program-Kona\` |
+| Claude's memory notes for this project | `C:\Users\asus\.claude\projects\d--Personal-Program-Kona\memory\` with `MEMORY.md` and `kona-app-purpose.md` (purpose, wanted features, PC limits, research summary) |
 | Claude's temp data | `D:\temp\claude\<project>\<session>\` with `scratchpad` and `images` (pasted screenshots such as `images\1.png`) |
 | Claude's global instructions | `C:\Users\asus\.claude\CLAUDE.md` |
-| The earlier notes | `D:\Personal Program\kona-space\session-notes.md` (47,827 bytes) |
+| The earlier notes | `D:\Personal Program\Kona\session-notes.md` (47,827 bytes) |
 | Interface references (throwaway) | `D:\kona-refs\untitled-ui-react` and `D:\kona-refs\untitled-ui-vite-starter`. Delete the whole `D:\kona-refs` folder when done (needs the owner's yes) |
 | The Miralis canon (read only) | `C:\miralis-canon`, version 0.36.0 |
-| This project's rule files | `D:\Personal Program\kona-space\CLAUDE.md`, `D:\Personal Program\kona-space\AGENTS.md` and the empty folder `D:\Personal Program\kona-space\docs\`, all created on 2026-10-24 |
+| This project's rule files | `D:\Personal Program\Kona\CLAUDE.md`, `D:\Personal Program\Kona\AGENTS.md` and the empty folder `D:\Personal Program\Kona\docs\`, all created on 2026-10-24 |
 | Other folders at the root of D: (not examined) | `miralis-data`, `miralis-sources`, `norbit-business`, `tools`, `temp`, `DockerDesktopWSL` |
 
 ### 15.5 Other small facts

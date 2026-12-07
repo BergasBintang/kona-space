@@ -1673,7 +1673,7 @@ Brought up to date on 2026-11-18 (version 0.43.0; T-0001 to T-0027 Done, T-0028 
 | Other folders at the root of D: (not examined) | `miralis-data`, `miralis-sources`, `norbit-business`, `tools`, `temp`, `DockerDesktopWSL` |
 
 ### 15.5 Other small facts
-- At the start of this session the folder held only `kona-space.code-workspace` (one folder, path `.`, no settings) and `session-notes.md`.
+- At the start of this session the folder held only `Kona.code-workspace` (one folder, path `.`, no settings) and `session-notes.md`.
 - The browser connection (Claude in Chrome) closed early in the session. Nothing depended on it.
 - The earlier notes mention Claude's global effort level shown as "Sonnet 5.5, Extra high" in an older screenshot, and that a higher effort level uses limits faster.
 
@@ -1708,7 +1708,7 @@ the global instructions here: the miralis and miralis-* skills, the canon sync
 Sheet modes, miralis.repo.json, the Miralis effort rule, and the shared VPS.
 Do not ask whether this is a Miralis product (the answer is no).
 
-Read kona-space-app.md first. It is the master note for this project.
+Read kona-app.md first. It is the master note for this project.
 
 Rules: ask before downloading, installing, deleting or killing anything.
 Explain in plain words. Keep the load on the PC light. Never write keys,

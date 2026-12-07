@@ -98,7 +98,7 @@ The owner asked for this on 2026-11-02, so that every session ends up teaching t
 | Tickets (the Board) | `app/src-tauri/src/tickets.rs`, `app/src/components/Board.tsx` |
 | Updates | `app/src/lib/update.ts`, `app/src/components/UpdateCard.tsx` |
 | Releasing | `docs/RELEASING.md`, `docs/VERSIONING.md` |
-| The plan and the decisions (rows 49 to 54 are from this session) | `kona-space-app.md` |
+| The plan and the decisions (rows 49 to 54 are from this session) | `kona-app.md` |
 | The skills that ship with Kona, and each person's starting tree | `app/src-tauri/skills/`, `default-tree.json`, `docs/SKILLS.md` |
 | The Skills tab, the tree and the skill dialog | `app/src/components/SkillsTab.tsx`, `SkillTree.tsx`, `SkillEditor.tsx`, `app/src-tauri/src/skills.rs` |
 | The "?" beside a heading | `app/src/components/Help.tsx` |
@@ -284,7 +284,7 @@ Keep the page to short words; put every full explanation behind a "?" (`Help`). 
 | Cat looks | **Closed 2026-11-04** by the owner. The cats stay as drawn by script; a hand-drawn set is not wanted for now. |
 | Font | Jersey 20 was tried on this PC only. If a letter looks wrong, send a crop; `docs/FONTS.md` says how to go back or make the text a little bigger. |
 | Real window | Done once for 0.22.0 on 2026-10-30, with your Kona closed: all 19 smoke checks passed (welcome page, office, every place including Workflows, no content-policy blocks), and a short extra check showed the turn buttons change and remember the side, the Workflows screen has its three suggestions and its chart, and the top bar shows v0.22.0. Run it again after each release (section 6.3). |
-| Workflow follow-ups | Looked at in the real window on 2026-11-04: Start, the tickets, the waiting steps that become Ready by themselves, Save and Delete all worked. That way of running a workflow has since been replaced (decision 78). The three follow-ups were never built; the owner replaced them with a new idea (a workflow that runs by itself and hands each result to the next person, with no tickets), see decision 78 of `kona-space-app.md`. |
+| Workflow follow-ups | Looked at in the real window on 2026-11-04: Start, the tickets, the waiting steps that become Ready by themselves, Save and Delete all worked. That way of running a workflow has since been replaced (decision 78). The three follow-ups were never built; the owner replaced them with a new idea (a workflow that runs by itself and hands each result to the next person, with no tickets), see decision 78 of `kona-app.md`. |
 | Kibby inside the rooms | **Closed 2026-11-04.** The owner says it is done. |
 | Kibby's talk, measured | Measure the cost and the delay of a message, then decide on a longer memory or a saved talk. |
 | Decor on every wall | **Closed 2026-11-04** by the owner. No more art boards. |
@@ -325,7 +325,7 @@ Checked: every file of `app/src` against the imports from `main.tsx`, every expo
 
 ## 9. Roles as people (the talk of 2026-11-02)
 
-What was found and decided, so it is not found again. Details: decisions 59 to 64 in `kona-space-app.md`; tickets T-0004 to T-0013.
+What was found and decided, so it is not found again. Details: decisions 59 to 64 in `kona-app.md`; tickets T-0004 to T-0013.
 
 - **Rooms were only used for clicking and for names.** Once a person is a cat you click, and a screen is a piece you click, nothing needs a room: rooms became decoration, the floor became a style (two colours and a pattern) from Kona's own palette, and every wall became one colour. The old per-room data still reads (it becomes styles with the same colours).
 - **"Everything must be openable" is a rule of the map.** A person needs a desk and a screen needs a piece, or nothing can open it. So an office is refused on Save without them (`missingPieces`), and a saved office that lacks them gets them put back when it opens (`ensurePages`).
@@ -532,7 +532,7 @@ Each chose the skill below by itself. "Opened" means it also opened a file besid
 
 ## 14. What was found in the session of 2026-11-04 (0.32.0: the mockup previewer)
 
-What the owner said is printed by `node tests/owner-said.mjs` in `app/`. The decisions are rows 74 to 76 of `kona-space-app.md`; the tickets are T-0014 to T-0027.
+What the owner said is printed by `node tests/owner-said.mjs` in `app/`. The decisions are rows 74 to 76 of `kona-app.md`; the tickets are T-0014 to T-0027.
 
 ### 14.1 Working with the owner
 
@@ -574,7 +574,7 @@ What the owner said is printed by `node tests/owner-said.mjs` in `app/`. The dec
 
 ## 15. What was found in the session of 2026-11-04, later (0.33.0: the three mockup skills, the window)
 
-What the owner said is printed by `node tests/owner-said.mjs` in `app/`. The tickets are T-0019 to T-0023; decisions 66, 75, 76 and 77 of `kona-space-app.md`.
+What the owner said is printed by `node tests/owner-said.mjs` in `app/`. The tickets are T-0019 to T-0023; decisions 66, 75, 76 and 77 of `kona-app.md`.
 
 | Seen | Cause | Keep |
 |---|---|---|
@@ -596,7 +596,7 @@ What the owner said is printed by `node tests/owner-said.mjs` in `app/`. The tic
 
 ## 16. What was found in the session of 2026-11-04, last (0.34.0: pick mode, Send, SQLite)
 
-The tickets are T-0024 to T-0027; decisions 75 and 76 of `kona-space-app.md`.
+The tickets are T-0024 to T-0027; decisions 75 and 76 of `kona-app.md`.
 
 | Seen | Cause | Keep |
 |---|---|---|
@@ -615,7 +615,7 @@ The tickets are T-0024 to T-0027; decisions 75 and 76 of `kona-space-app.md`.
 
 ## 17. What was found in the session of 2026-11-04, after 0.34.0 (the meeting room, 0.35.0)
 
-The owner asked for two things: close the old open items, and make a workflow run by itself like real people handing work on, with a meeting room and a group chat. Decision 78 of `kona-space-app.md`.
+The owner asked for two things: close the old open items, and make a workflow run by itself like real people handing work on, with a meeting room and a group chat. Decision 78 of `kona-app.md`.
 
 | Seen | Cause | Keep |
 |---|---|---|
@@ -657,7 +657,7 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 
 | Seen | Cause | Keep |
 |---|---|---|
-| `kona-space-app.md` still said "Status: planning only. No code exists yet", "not a git repository" and had a "Next three actions" list from the first week, while the program was at 0.35.1 | Every release updated the Decisions table and `CHANGELOG.md`, but nobody updated the top of the note, the progress table (it stopped at 0.19.4) or section 14 | A release is not finished until the progress table, "Where things stand now" and section 14 are true. This is now step 0 of `docs/RELEASING.md` |
+| `kona-app.md` still said "Status: planning only. No code exists yet", "not a git repository" and had a "Next three actions" list from the first week, while the program was at 0.35.1 | Every release updated the Decisions table and `CHANGELOG.md`, but nobody updated the top of the note, the progress table (it stopped at 0.19.4) or section 14 | A release is not finished until the progress table, "Where things stand now" and section 14 are true. This is now step 0 of `docs/RELEASING.md` |
 | The `next` line of T-0018 to T-0023 still read "Wait for T-0018" and "Owner says yes: commit, tag" after 0.32.0 and 0.33.0 were published, so the board looked as if nothing had shipped | The line was written when the ticket was raised and never touched again; the History at the bottom was kept up to date, the header was not | Trust the History of a ticket, not its `next` line. When a version ships, set the `next` line of every ticket in its chain to what is true. I first called these tickets "probably finished" from the stale line, and the History of T-0022 listed two things not checked (the permission-card path, Jiro building from Nokka's card). Read the History before saying whether something is done |
 | The owner closed T-0025 as "works for now" and T-0026 and T-0027 without trying the SQLite copy | An owner's word closes a ticket, even with a known gap | The gap is written in the ticket's History at close ("not seen by Claude either"), so it is not forgotten. Closing is the owner's call; saying what is not known is mine |
 | `owner-said.mjs` printed only six lines (today's short session) | It reads only the newest session file, and a new session had already started | Give it the path of the earlier big session files. Said in "How this file grows" now |

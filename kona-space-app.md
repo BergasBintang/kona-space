@@ -209,7 +209,7 @@ This note holds no keys, tokens, passwords, IP addresses or e-mail addresses, on
 **Not in Kona, on purpose:** a landing page, a backend, a web or mobile app, and anything from Miralis (section 16). `D:\kona-refs` holds reading material only, never installed or built.
 
 ### For future Claude sessions (read this first)
-- Treat `D:\kona-space` as **not a Miralis repo**. Skip the Miralis canon sync, the `miralis-*` skills and the Miralis effort rule, even though the global instructions mention them. See section 16.
+- Treat `D:\Personal Program\kona-space` as **not a Miralis repo**. Skip the Miralis canon sync, the `miralis-*` skills and the Miralis effort rule, even though the global instructions mention them. See section 16.
 - The owner is learning programming concepts. Explain in plain words with short analogies, and define a term the first time it appears.
 - Ask before downloading, installing, deleting or killing anything. Ask before running any command on a server.
 - The PC is small (7.3 GB RAM, 4 cores). Do not propose heavy runtimes or many parallel agents without saying what they cost.
@@ -1642,7 +1642,7 @@ Brought up to date on 2026-11-18 (version 0.43.0; T-0001 to T-0027 Done, T-0028 
 | Setting sources | User settings |
 | Auto mode server | Enabled |
 | Cloud sessions | Not set up (`/web-setup` connects GitHub) |
-| Working folder | `D:\kona-space`, opened as the workspace "kona-space (Workspace)" through the `.code-workspace` file |
+| Working folder | `D:\Personal Program\kona-space`, opened as the workspace "kona-space (Workspace)" through the `.code-workspace` file |
 | Editor tabs open | `session-notes.md`, "Kona Space welcome" (this Claude session) and "Claude Code" |
 
 ### 15.3 Usage at the time of the screenshot
@@ -1661,15 +1661,15 @@ Brought up to date on 2026-11-18 (version 0.43.0; T-0001 to T-0027 Done, T-0028 
 
 | What | Where |
 |---|---|
-| This project | `D:\kona-space` (not a git repo) |
+| This project | `D:\Personal Program\kona-space` (not a git repo) |
 | Claude Code's per-project folder (transcripts) | `C:\Users\asus\.claude\projects\d--kona-space\` |
 | Claude's memory notes for this project | `C:\Users\asus\.claude\projects\d--kona-space\memory\` with `MEMORY.md` and `kona-app-purpose.md` (purpose, wanted features, PC limits, research summary) |
 | Claude's temp data | `D:\temp\claude\<project>\<session>\` with `scratchpad` and `images` (pasted screenshots such as `images\1.png`) |
 | Claude's global instructions | `C:\Users\asus\.claude\CLAUDE.md` |
-| The earlier notes | `D:\kona-space\session-notes.md` (47,827 bytes) |
+| The earlier notes | `D:\Personal Program\kona-space\session-notes.md` (47,827 bytes) |
 | Interface references (throwaway) | `D:\kona-refs\untitled-ui-react` and `D:\kona-refs\untitled-ui-vite-starter`. Delete the whole `D:\kona-refs` folder when done (needs the owner's yes) |
 | The Miralis canon (read only) | `C:\miralis-canon`, version 0.36.0 |
-| This project's rule files | `D:\kona-space\CLAUDE.md`, `D:\kona-space\AGENTS.md` and the empty folder `D:\kona-space\docs\`, all created on 2026-10-24 |
+| This project's rule files | `D:\Personal Program\kona-space\CLAUDE.md`, `D:\Personal Program\kona-space\AGENTS.md` and the empty folder `D:\Personal Program\kona-space\docs\`, all created on 2026-10-24 |
 | Other folders at the root of D: (not examined) | `miralis-data`, `miralis-sources`, `norbit-business`, `tools`, `temp`, `DockerDesktopWSL` |
 
 ### 15.5 Other small facts

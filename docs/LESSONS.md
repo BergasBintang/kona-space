@@ -1311,3 +1311,15 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 | Listing processes with PowerShell was refused again. | Same as lesson 59. | Find the dev window by `netstat -ano` (ports 9223 and 1420) and `taskkill /T /F` those two PIDs; check with `tasklist` that no `app.exe` or `cargo.exe` is left. |
 
 **Not tried:** the installed 0.60.0; a meeting with a model stronger than Haiku, and one the owner runs by hand; the Reply button on a very long selection of several screens; a removal on a real project of the owner (only throwaway ones); the removal dialog's branch-failed state (only in Rust tests).
+
+## 61. A meeting you could not continue, and the tabs put in the wrong place (2026-12-16, released as 0.61.0)
+
+| Seen | Cause | Keep |
+|---|---|---|
+| "Not now" on the chain ended the meeting: no buttons, no way to write. | "Not now" was saved as a final state, the buttons only showed when nothing had been chosen, and the box to write only showed while people were talking. | A "no" that is only "not yet" must stay reversible, and a finished page keeps a way to go on. Ask: after each button, what can the owner still do here? |
+| I made the dropdown wider when the owner asked about "the history". | I took a word at its first meaning. They meant a page of past meetings. | Benchmark line 3: when a word could mean two things, say what you understood before building. |
+| I put the new tabs in a row of my own under the title. The owner said "see the other page". | The other pages pass their tabs to the sheet header (`Sheet`, `tabs`, state in `App.tsx`); I did not look at them first. | Before drawing a new page element, open a page that already has it and copy how it is done. |
+| The dev window had no test port, so the test tools could not attach. | It was started without `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9223`. | Start the dev window with that variable from the first time when a test will follow. |
+| A `sleep` before a log check was refused, and a monitor script with a bad `grep` ended at once. | Foreground sleeps are blocked; my watch line was wrong. | Wait on a plain condition (`until netstat … ":9223"`) or read the output file. |
+
+**Not tried:** the installed 0.61.0; the History row of a made chain by eye; the empty History page.

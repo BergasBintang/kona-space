@@ -66,6 +66,7 @@ Every line was paid for with a correction or a wasted hour. Before showing the o
 32. A popup, menu or hint is looked at in the real window at a narrow, snapped width (480 and 360 px), not only at the usual size. Anything a menu hangs from a button by CSS (`right-0`, `bottom-full`) can leave the window: use `useKeepInView`, and test with `Emulation.setDeviceMetricsOverride`. (A Copy menu on the left of a card ran off the left edge, 2026-12-15.)
 33. The result of an action is told where the owner is looking: a toast at the bottom right, never only a line at the top of a page that may be scrolled away.
 34. A design with one session per person who stays in the room is checked against the sessions-at-once limit first (1 to 3 on this PC). Several people in one conversation means fresh short sessions, one at a time, with the talk handed over in the words.
+35. Test it yourself before handing it to the owner. "Try that" and "you do the test bro" were said when I asked them to look: start the dev window with the test port, drive it, and send the screenshot. Before drawing any page element (tabs, a list, a button row), open a page that already has it and copy how it is made.
 
 ---
 
@@ -1321,5 +1322,10 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 | I put the new tabs in a row of my own under the title. The owner said "see the other page". | The other pages pass their tabs to the sheet header (`Sheet`, `tabs`, state in `App.tsx`); I did not look at them first. | Before drawing a new page element, open a page that already has it and copy how it is done. |
 | The dev window had no test port, so the test tools could not attach. | It was started without `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9223`. | Start the dev window with that variable from the first time when a test will follow. |
 | A `sleep` before a log check was refused, and a monitor script with a bad `grep` ended at once. | Foreground sleeps are blocked; my watch line was wrong. | Wait on a plain condition (`until netstat … ":9223"`) or read the output file. |
+
+| I asked the owner to try the dev window, and they answered "you do the test bro". | The dev window had no test port, so I had no way in, and I handed the check over instead of restarting it with the port (which needed a yes to close the window). | Ask for the yes to restart the dev window with the port in the same message that offers to test; do not hand the test over. Benchmark line 35. |
+| I started a second `npm run release` while the first one was still compiling. Both wrote the installer folder; one failed with "could not find English.nsh". | My watcher ended when no `cargo` process showed at that moment, not when the build finished. | Wait for the build's own exit (run it in the foreground, writing to a log), never for a process name. Run `npm run release` once; if it fails, read its log before running it again. |
+| `npm run publish-release` printed the notes and stopped: "No keyboard to ask on". | It asks for a yes on the keyboard. | Run it with `-- --yes` once the owner has said "release". |
+| The changelog's "Proof" line said "about 80 cents" for the two real meetings. Only the first run's cost ($0.2562) was ever on my screen. | I wrote a total I had not seen. | Take a cost from the test output or the screen. Corrected in `CHANGELOG.md` after release; the text on the GitHub release still has the old number. |
 
 **Not tried:** the installed 0.61.0; the History row of a made chain by eye; the empty History page.

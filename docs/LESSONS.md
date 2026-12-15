@@ -63,6 +63,10 @@ Every line was paid for with a correction or a wasted hour. Before showing the o
 
 31. A question about a screen is answered first, in plain words, with an example of what changes for the person; code words last. When a request could mean a small or a large part, say what is left out in the first reply. ("plain terms" came twice in the session of 0.55.0.)
 
+32. A popup, menu or hint is looked at in the real window at a narrow, snapped width (480 and 360 px), not only at the usual size. Anything a menu hangs from a button by CSS (`right-0`, `bottom-full`) can leave the window: use `useKeepInView`, and test with `Emulation.setDeviceMetricsOverride`. (A Copy menu on the left of a card ran off the left edge, 2026-12-15.)
+33. The result of an action is told where the owner is looking: a toast at the bottom right, never only a line at the top of a page that may be scrolled away.
+34. A design with one session per person who stays in the room is checked against the sessions-at-once limit first (1 to 3 on this PC). Several people in one conversation means fresh short sessions, one at a time, with the talk handed over in the words.
+
 ---
 
 ## How this file grows
@@ -1289,3 +1293,21 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 | The test project for "a conversation is open" had to be a real project ("That folder is not inside a project"). | `start_session` checks the folder. | Add a throwaway project, start the session (no message, no tokens), and remove the project afterwards: Close anyway ends the dev window, so start it again to run the removal. |
 
 **Not tried:** the installed 0.59.0; the real X button; an Update all that really runs.
+
+## 60. A removal that stopped half way, popups past the edge, select and reply, and a real meeting (2026-12-15, released as 0.60.0)
+
+| Seen | Cause | Keep |
+|---|---|---|
+| "Remove copy" of a worktree left 16 empty or half-deleted folders and 8 merged branches in three of the owner's projects. A second try said "not one of this project's worktrees". | Git deletes the folder, fails on a locked one (a program sitting in it, long paths in `node_modules`) and stops. Kona stopped at the first error, so the branch was never deleted, and Git had already forgotten the copy, so the folder could not be removed again. The branch step also ignored its own result and still said "removed". | A removal is steps, each one reported and each one checked (check, folder, tell Git, branch), and a leftover folder Git has forgotten is listed and can be removed. Test it with a real blocker: a program started inside the folder reproduced the failure at once. Before deleting anything on the owner's PC, look at it (`git diff` of the half-copy against its branch showed no unsaved work). |
+| My own test failed on "locked": the message "failed to delete '…/kona-worktrees-locked-…'" matched my check for a locked worktree. | The word was in the folder name of the test. | Match an error by its phrase ("locked working tree"), and never name a test folder with a word the code looks for. |
+| A menu hung from the "Copy…" button of a card ran off the left edge of a snapped window. | It was placed by CSS (`right-0`), and the button sits on the left. The other lists already measured themselves; this one did not. | One helper (`useKeepInView`) moves, narrows or flips a popup; tested at 1440, 960, 720, 480 and 360 px. Benchmark line 32. |
+| The result of a merge or a removal showed at the top of a long page, out of sight. | A line in the page flow. | Toast. Benchmark line 33. |
+| For the Reply button I first drew "above where the selection ends". Drawn, it sat on top of the selected text. | A wrapped selection has its end line under its first line. | Draw it before building it: the owner asked for the picture each time, and it caught this. The button is now just below the last line, above the first line when there is no room below, and hidden when the selection scrolls out of view. |
+| `node -e` with a regex written in single quotes did not replace anything and did not say so; a heredoc with quotes failed again (lesson 22). | Backslashes and quotes through two shells. | Write the patch to a file (Write tool, or a heredoc with a quoted end word), run it, and make it throw when nothing matched. |
+| A real test waited 5 minutes for the words "One more round?", which were only an aria-label. It had already spent about fifteen cents. | The visible text said "people still disagree". | Wait for words the person can see. After the first 60 seconds of a test that spends plan, take a screenshot of the window. |
+| The first idea of the meeting kept every worker in the room in a session of their own. | The PC allows 1 to 3 sessions at once (each `claude` takes about 400 MB). | Benchmark line 34. Each turn is a fresh short session; the question and what was said go in the words. |
+| The picture of the meeting showed "about $0.45". | I had no way to know it. | Do not draw a number that cannot be computed. The cost shows while the meeting runs. |
+| In the first real meeting the chain's tickets came out reversed: T-0001 was the last step. | I made the last step first so each could name the next. | Make them in step order, then link them (`update_ticket`). Found by comparing the numbers with the steps on the screen, which the test now does. |
+| Listing processes with PowerShell was refused again. | Same as lesson 59. | Find the dev window by `netstat -ano` (ports 9223 and 1420) and `taskkill /T /F` those two PIDs; check with `tasklist` that no `app.exe` or `cargo.exe` is left. |
+
+**Not tried:** the installed 0.60.0; a meeting with a model stronger than Haiku, and one the owner runs by hand; the Reply button on a very long selection of several screens; a removal on a real project of the owner (only throwaway ones); the removal dialog's branch-failed state (only in Rust tests).

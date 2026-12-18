@@ -1329,3 +1329,18 @@ The owner closed the last ten tickets (T-0018 to T-0027), so all 27 are Done, an
 | The changelog's "Proof" line said "about 80 cents" for the two real meetings. Only the first run's cost ($0.2562) was ever on my screen. | I wrote a total I had not seen. | Take a cost from the test output or the screen. Corrected in `CHANGELOG.md` after release; the text on the GitHub release still has the old number. |
 
 **Not tried:** the installed 0.61.0; the History row of a made chain by eye; the empty History page.
+
+## 62. A meeting weaker than one worker, and a test that clicked nothing (2026-12-18, built in dev)
+
+| Seen | Cause | Keep |
+|---|---|---|
+| The owner: the meeting's chain was simpler than what Kiki alone makes, though a meeting costs much more. | I built the chain as a straight line of titles; the ticket tool already allows done-when, several hand-offs and dependencies. | Before building an output that makes a thing, read what the tool that already makes it can do, and give the new path at least that. |
+| A patch script cut out four functions I did not mean to touch. | I sliced the file between two markers, and the code between them held more than the one function. | When a script replaces a part by markers, print what lies between them first, and run the tests of the file at once. |
+| Heredocs that held backticks or a regex with `\n` failed or turned `\n` into a real line break (again). | Benchmark 22. | Write the script with the Write tool, then run it; after it, run `node --check` on the changed file. |
+| My test of a worker's History passed while it looked at the Meeting page, not the worker. | The click on "Open <name>" hit a copy of the button that does nothing while a sheet is open; the check only looked at what was on screen. | A test that opens a page first proves the page is the one wanted (its first words), and prints what it saw. Close the sheet before clicking a person in the office. |
+| A meeting turn wrote its own session note ("Team meeting to find…") and the proposed notes then linked to it. | Every ended session writes a Haiku note; meeting turns are sessions too. | Anything that starts sessions of its own marks them, so the screen can leave them out of History, chats and automatic notes. |
+| A removal showed "Working…" and nothing else until it was over. | The steps were only in the answer at the end. | Work that takes more than a moment sends its steps while it runs (an event), and a fast one is held on screen long enough to read. |
+| `cargo build` failed with "Access is denied" on `app.exe`. | Besides the debug window, two older `app.exe` programs were alive: tool servers (`--mcp-board`) left by test sessions. | Before a rebuild, list `app.exe` with `tasklist` and stop only the ones this session started; the owner's own Kona was closed first. |
+| A test call to `start_session` with mode `bypassPermissions` was refused. | Kona offers only `default`, `acceptEdits`, `plan` and `auto`. | In a throwaway folder a real test that needs Bash with no card uses `auto`. |
+
+**Not tried:** the installed program; a real branch or join written by the secretary; a stopped meeting that holds its people.
